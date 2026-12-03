@@ -1,0 +1,304 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #1e1b4b;
+  background: linear-gradient(135deg, #a5b4fc 0%, #c4b5fd 50%, #f9a8d4 100%);
+  background-attachment: fixed;
+}
+
+.page {
+  display: flex;
+  justify-content: center;
+  padding: 64px 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 520px;
+  padding: 32px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(49, 46, 129, 0.2);
+  backdrop-filter: blur(8px);
+}
+
+/* Encabezado */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #4f46e5;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.progress {
+  height: 8px;
+  margin: 20px 0 24px;
+  border-radius: 999px;
+  background: #eef2ff;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6366f1, #ec4899);
+  transition: width 0.4s ease;
+}
+
+/* Formularios */
+.form,
+.edit-form {
+  display: flex;
+  gap: 8px;
+}
+
+.form {
+  margin-bottom: 20px;
+}
+
+.edit-form {
+  flex: 1;
+}
+
+input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input[type="text"]:focus {
+  border-color: #818cf8;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.2s, background 0.2s;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+.btn-add,
+.btn-save {
+  padding: 0 18px;
+  color: #fff;
+  font-weight: 600;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+}
+
+.btn-add:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-cancel {
+  padding: 0 14px;
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+/* Lista */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid #eef2ff;
+  box-shadow: 0 2px 6px rgba(49, 46, 129, 0.05);
+  animation: aparecer 0.25s ease;
+  transition: box-shadow 0.2s;
+}
+
+.item:hover {
+  box-shadow: 0 6px 16px rgba(49, 46, 129, 0.1);
+}
+
+.check {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #c7d2fe;
+  background: #fff;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.check:hover {
+  border-color: #6366f1;
+}
+
+.item-on .check {
+  border-color: transparent;
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+}
+
+.name {
+  flex: 1;
+  margin: 0;
+  word-break: break-word;
+}
+
+.item-off .name {
+  color: #9ca3af;
+}
+
+.actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.item:hover .actions {
+  opacity: 1;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  background: transparent;
+  font-size: 16px;
+}
+
+.icon-btn:hover {
+  background: #eef2ff;
+}
+
+.icon-delete:hover {
+  background: #fee2e2;
+}
+
+/* Estado vacío */
+.empty {
+  text-align: center;
+  color: #6b7280;
+  padding: 24px 0;
+}
+
+.empty-icon {
+  font-size: 40px;
+}
+
+.empty p {
+  margin: 8px 0 0;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 22px;
+  }
+
+  .edit-form {
+    flex-wrap: wrap;
+  }
+}
+
+.edit-form input[type="text"] {
+  padding: 8px 12px;
+}
+
+.edit-form button {
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+/* Extras para el catálogo de empleados */
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.puesto {
+  margin: 2px 0 0;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.item-off .puesto {
+  color: #c4c4cc;
+}
+
+.form-fields {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.edit-fields {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.error {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 14px;
+}
